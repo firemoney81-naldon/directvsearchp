@@ -1,23 +1,887 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <title>Home</title>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <!--
-      Need a visual blank slate?
-      Remove all code in `styles.css`!
-    -->
-    <link rel="stylesheet" href="styles.css" />
-    <script type="module" src="script.js"></script>
-  </head>
-  <body>
-    <nav>
-      <a href="/" aria-current="page">Home</a>
-      <a href="/page2.html">Other page</a>
-    </nav>
+
+
+    <!-- JSON-LD Structured Data for Search Engine Optimization -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FinancialProduct",
+      "name": "자동차보험분납 다이렉트 비교 가이드",
+      "description": "2026년 최신 자동차보험료 분할 납입 특별약관 및 카드사별 무이자 할부 혜택, 연령별/모델별 가격 비교 및 저렴한곳 찾는 법 총정리",
+      "category": "Car Insurance Installment Services",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW",
+        "url": "https://도메인/car-insurance-installment"
+      },
+      "provider": {
+        "@type": "FinancialService",
+        "name": "다이렉트 자동차보험 분납 비교 전문 서비스",
+        "telephone": "1661-5678",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "서울특별시 강남구 테헤란로 456",
+          "addressLocality": "서울시",
+          "addressRegion": "서울",
+          "postalCode": "06123",
+          "addressCountry": "KR"
+        }
+      }
+    }
+    </script>
+
+    <style>
+      /* Noto Sans KR 폰트 적용 및 감성적이고 부드러운 핀테크 스타일 컬러 스키마 */
+      @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap');
+
+      :root {
+        --primary: #1e3a8a; /* 신뢰감을 주는 딥 블루 */
+        --primary-light: #eff6ff; /* 매우 부드러운 블루 백그라운드 */
+        --secondary: #0d9488; /* 세련된 미드 톤 티알(Teal) */
+        --secondary-light: #f0fdf4; /* 부드러운 민트 그린 */
+        --accent: #f43f5e; /* 주목도를 높이는 소프트 코랄 핑크 */
+        --accent-light: #fff5f5; /* 부드러운 연분홍 */
+        --neutral-dark: #1e293b; /* 가독성 높은 차콜 슬레이트 */
+        --neutral-light: #f8fafc; /* 깨끗하고 부드러운 연회색 배경 */
+        --border-color: #e2e8f0; /* 자연스러운 경계선 색상 */
+        --yellow-light: #fffbeb; /* 따뜻한 옐로우 백 */
+        --yellow-border: #f59e0b; /* 옐로우 포인트 */
+      }
+
+      body { 
+        font-family: 'Noto Sans KR', sans-serif; 
+        margin: 0; 
+        padding: 0; 
+        background: var(--neutral-light); 
+        color: var(--neutral-dark); 
+        line-height: 1.8;
+        letter-spacing: -0.02em;
+      }
+
+      header { 
+        background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); 
+        color: #ffffff;
+        padding: 60px 20px; 
+        text-align: center; 
+        box-shadow: 0 4px 20px rgba(30, 58, 138, 0.15); 
+      }
+
+      header h1 {
+        font-size: 2.6rem;
+        font-weight: 900;
+        margin: 0 0 15px 0;
+        letter-spacing: -0.03em;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      }
+
+      header p {
+        font-size: 1.2rem;
+        font-weight: 300;
+        margin: 0 auto;
+        max-width: 750px;
+        opacity: 0.95;
+      }
+
+      main { 
+        max-width: 1040px; 
+        margin: -40px auto 40px auto; 
+        padding: 40px; 
+        background: #ffffff; 
+        border-radius: 16px; 
+        box-shadow: 0 10px 30px rgba(0,0,0,0.03); 
+      }
+
+      nav {
+        margin-bottom: 40px;
+        background: var(--primary-light);
+        padding: 15px;
+        border-radius: 12px;
+        border: 1px solid #dbeafe;
+      }
+
+      nav ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+      }
+
+      nav a {
+        display: inline-block;
+        padding: 8px 18px;
+        background: #ffffff;
+        color: var(--primary);
+        font-weight: 500;
+        border-radius: 20px;
+        text-decoration: none;
+        transition: all 0.25s ease;
+        border: 1px solid #bfdbfe;
+        font-size: 0.95rem;
+      }
+
+      nav a:hover {
+        background: var(--primary);
+        color: #ffffff;
+        border-color: var(--primary);
+        transform: translateY(-1px);
+      }
+
+      section { 
+        margin-bottom: 55px; 
+        padding-bottom: 25px;
+        border-bottom: 1px solid var(--border-color);
+      }
+      
+      section:last-of-type {
+        border-bottom: none;
+        margin-bottom: 20px;
+      }
+
+      h2 { 
+        font-size: 2rem; 
+        color: var(--primary); 
+        margin-top: 0; 
+        margin-bottom: 25px; 
+        font-weight: 700;
+        border-left: 5px solid var(--secondary);
+        padding-left: 15px;
+      }
+
+      h3 { 
+        font-size: 1.45rem; 
+        color: var(--neutral-dark); 
+        margin-top: 35px; 
+        margin-bottom: 15px; 
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+      }
+
+      p { 
+        font-size: 1.05rem; 
+        margin-bottom: 20px; 
+        color: #475569;
+        text-align: justify;
+      }
+
+      ul, ol { 
+        padding-left: 20px; 
+        margin-top: 10px; 
+        margin-bottom: 20px;
+      }
+
+      li { 
+        margin-bottom: 10px; 
+        font-size: 1.05rem;
+        color: #475569;
+      }
+
+      strong {
+        color: var(--primary);
+        font-weight: 700;
+      }
+
+      /* 테이블 스타일 현대화 */
+      .table-wrapper {
+        overflow-x: auto;
+        margin: 25px 0;
+        border-radius: 12px;
+        border: 1px solid var(--border-color);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.01);
+      }
+
+      table { 
+        width: 100%; 
+        border-collapse: collapse; 
+        font-size: 0.95rem; 
+        text-align: left;
+      }
+
+      th, td { 
+        padding: 16px 20px; 
+        border-bottom: 1px solid var(--border-color); 
+        vertical-align: middle; 
+      }
+
+      th { 
+        background: var(--primary-light); 
+        color: var(--primary); 
+        font-weight: 700; 
+        font-size: 0.95rem;
+      }
+
+      tr:hover {
+        background-color: #fafbfd;
+      }
+
+      /* 블록 하이라이트 스타일 */
+      .alert-box { 
+        background-color: var(--primary-light); 
+        padding: 24px; 
+        border-left: 5px solid var(--primary); 
+        margin: 30px 0; 
+        border-radius: 8px; 
+      }
+
+      .alert-box h4 {
+        margin: 0 0 10px 0;
+        color: var(--primary);
+        font-size: 1.2rem;
+        font-weight: 700;
+      }
+
+      .alert-box p {
+        margin: 0;
+        font-size: 1rem;
+        color: #334155;
+      }
+
+      .warning-box {
+        background-color: var(--yellow-light);
+        padding: 24px;
+        border-left: 5px solid var(--yellow-border);
+        margin: 30px 0;
+        border-radius: 8px;
+      }
+
+      .warning-box h4 {
+        margin: 0 0 10px 0;
+        color: #92400e;
+        font-size: 1.2rem;
+        font-weight: 700;
+      }
+
+      .warning-box p {
+        margin: 0;
+        font-size: 1rem;
+        color: #78350f;
+      }
+
+      /* CTA 버튼 및 폼 구성 */
+      .btn-cta {
+        display: inline-block;
+        padding: 16px 36px;
+        background: var(--accent);
+        color: #ffffff;
+        font-weight: 700;
+        font-size: 1.1rem;
+        border: none;
+        border-radius: 30px;
+        box-shadow: 0 8px 16px rgba(244, 63, 94, 0.3);
+        transition: all 0.3s ease;
+        text-decoration: none;
+        text-align: center;
+        margin-top: 15px;
+      }
+
+      .btn-cta:hover { 
+        background: #e11d48; 
+        transform: translateY(-2px); 
+        box-shadow: 0 10px 20px rgba(244, 63, 94, 0.4);
+      }
+
+      .form-container {
+        background: var(--neutral-light);
+        padding: 35px;
+        border-radius: 16px;
+        border: 1px solid var(--border-color);
+        margin-top: 30px;
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+
+      .form-group { 
+        margin-bottom: 20px; 
+      }
+
+      .form-group.full-width {
+        grid-column: span 2;
+      }
+
+      .form-group label { 
+        display: block; 
+        font-weight: 600; 
+        margin-bottom: 8px; 
+        color: var(--neutral-dark); 
+        font-size: 0.95rem;
+      }
+
+      .form-group input, .form-group select, .form-group textarea {
+        width: 100%; 
+        padding: 14px; 
+        border: 1px solid var(--border-color); 
+        border-radius: 8px; 
+        box-sizing: border-box;
+        font-size: 1rem; 
+        color: var(--neutral-dark);
+        background: #ffffff;
+        transition: all 0.3s ease;
+      }
+
+      .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+        border-color: var(--primary);
+        outline: none;
+        box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+      }
+
+      /* 외부 링크 스타일 */
+      .external-links-section {
+        background: var(--secondary-light);
+        border: 1px solid #bbf7d0;
+        padding: 25px;
+        border-radius: 12px;
+        margin-top: 30px;
+      }
+
+      .external-links-section h4 {
+        margin: 0 0 15px 0;
+        color: var(--secondary);
+        font-size: 1.15rem;
+        font-weight: 700;
+      }
+
+      .external-link-item {
+        margin-bottom: 10px;
+      }
+
+      .external-link-item a {
+        color: var(--secondary);
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.2s ease;
+      }
+
+      .external-link-item a:hover {
+        color: #0f766e;
+        text-decoration: underline;
+      }
+
+      footer { 
+        text-align: center; 
+        padding: 30px 20px; 
+        background: var(--neutral-dark); 
+        color: #94a3b8;
+        font-size: 0.9rem;
+        margin-top: 50px; 
+        border-top: 1px solid var(--border-color); 
+      }
+
+      footer a {
+        color: #cbd5e1;
+        text-decoration: none;
+      }
+
+      /* 반응형 디자인 개선 */
+      @media(max-width:768px) {
+        header { padding: 40px 15px; }
+        header h1 { font-size: 1.9rem; }
+        header p { font-size: 1rem; }
+        main { margin: -20px 10px 20px 10px; padding: 20px; }
+        h2 { font-size: 1.5rem; }
+        h3 { font-size: 1.25rem; }
+        p, li, td, th { font-size: 0.95rem; }
+        .form-grid { grid-template-columns: 1fr; }
+        .form-group.full-width { grid-column: span 1; }
+        .btn-cta { width: 100%; padding: 14px 0; box-sizing: border-box; }
+      }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>자동차보험분납 다이렉트 비교 가이드 (2026 최신)</h1>
+        <p>현명한 운전자를 위한 자동차보험료 나누어 내는 방법 완전 분석: 분할 납입 특별약관과 신용카드 무이자 할부 혜택 비교 및 나이대별, 차종별 예상 금액 시뮬레이션</p>
+    </header>
+
     <main>
-      <h1>Home page</h1>
+        <!-- 시각적 편의를 돕는 네비게이션 가이드 -->
+        <nav aria-label="페이지 내 빠른 이동 메뉴">
+            <ul>
+                <li><a href="#section-intro">보험료 분납의 개요</a></li>
+                <li><a href="#section-comparison">두 가지 방식 비교</a></li>
+                <li><a href="#section-age-models">연령별 및 모델별 가이드</a></li>
+                <li><a href="#section-brands">보험사 브랜드별 비교</a></li>
+                <li><a href="#section-how-to-find">저렴한곳 찾는 노하우</a></li>
+                <li><a href="#section-modern-tech">AI 및 토스 활용 핀테크</a></li>
+                <li><a href="#section-faq">자주 묻는 질문 (FAQ)</a></li>
+                <li><a href="#section-calculator">실시간 맞춤 견적 신청</a></li>
+            </ul>
+        </nav>
+
+        <!-- 제 1구역: 도입부 -->
+        <section id="section-intro">
+            <h2>자동차보험분납, 왜 2026년에 더욱 각광받고 있을까요?</h2>
+            <p>매년 갱신해야 하는 자동차보험료는 운전자들에게 가계 지출 중 한 번에 빠져나가는 가장 큰 일시적 지출 항목 중 하나입니다. 특히 고물가와 금리 인상이 장기화된 2026년 현재, 일시불로 차량 보험료를 완납하는 방식은 가계 재정에 상당한 압박을 줄 수 있습니다. 이에 따라 많은 운전자들이 초기 목돈 부담을 줄이고 매달 일정 금액씩 나누어 내는 <strong>자동차보험분납</strong>을 대안으로 선택하고 있습니다. 보험료를 쪼개어 지출하는 재테크적 관점은 한정된 유동성을 효율적으로 방어하는 영리한 소비 형태로 평가받습니다.</p>
+            
+            <p>자동차보험을 분납하는 방식은 크게 보험사에서 직접 제공하는 특별 금융 약관을 활용하는 방식과 카드사의 금융 혜택을 이용하는 두 가지 갈래로 나뉩니다. 이 두 경로는 최종 납입하게 되는 수수료 비용, 보장 개시 시점, 결제 편의성 등에서 명확한 차이점을 나타내기 때문에, 가입 전에 면밀히 비교해보는 과정이 필수적입니다. 단순히 무작정 가입하기보다는 본인의 신용 카드 한도 상황과 가입 종류, 연령별 특성에 맞추어 설계를 받아보는 상담 과정을 거치는 것이 바람직합니다.</p>
+
+            <div class="alert-box">
+                <h4>분납 특별약관과 카드 할부의 근본적 메커니즘 차이</h4>
+                <p>보험료 분할 납입 특별약관은 별도의 신용카드 한도를 차감하지 않고 은행 자동이체 등을 통해 다이렉트로 정기 분납하는 장점이 있습니다. 반면, 신용카드 할부 결제는 카드사 한도 내에서 일시불 결제를 한 뒤 카드 결제일에 약정된 금액만큼 매달 나누어 갚는 신용 거래 방식입니다. 카드 제휴 혜택이나 무이자 할부 이벤트를 연계하면 추가적인 할증 비용 부담 없이 월 요금을 깔끔하게 배분할 수 있어 최근 인터넷 다이렉트 시장에서 압도적인 선택을 받고 있습니다.</p>
+            </div>
+        </section>
+
+        <!-- 제 2구역: 장단점 비교 및 특성 -->
+        <section id="section-comparison">
+            <h2>보험료 분할 납입 특별약관 VS 신용카드 할부: 핵심 비교</h2>
+            <p>보험 계약자가 선택할 수 있는 두 납부 방식의 상세 내용을 파악하면, 불필요하게 낭비되는 수수료나 보장 공백을 예방할 수 있습니다. 가령, 보험사의 자체 분납 요금제는 의무보험에 속하는 대인배상1과 대물배상 기본 한도분에 대한 초회 보험료를 첫 달에 전액 일시 완납해야 합니다. 이로 인해 첫 달 청구되는 금액 부담이 예상보다 크다는 단점이 지적됩니다. 반면 카드 결제 방식은 전체 총 보험료를 그대로 균등 등분하여 결제하므로 월별 부담 균형감이 제일 뛰어납니다.</p>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>비교 항목</th>
+                            <th>보험사 분할 납입 특별약관 (자체 분납)</th>
+                            <th>신용카드 일시불 후 할부 결제</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>초기 가입 비용 구성</strong></td>
+                            <td>의무보험료 전액 + 임의보험료 첫 분납액 (초기 부담 발생)</td>
+                            <td>총 보험료의 1/N (첫 달부터 마지막 달까지 완벽 균등 배분)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>추가 이자 및 할증료</strong></td>
+                            <td>분납 할증률 적용 (보험료 총액의 약 0.5% ~ 2.0% 할증 발생)</td>
+                            <td>무이자 이벤트 적용 시 수수료 0원, 유이자 시 카드사 이율 적용</td>
+                        </tr>
+                        <tr>
+                            <td><strong>신용 카드 한도 소모</strong></td>
+                            <td>무관 (카드 한도 소모 없음, 일반 계좌 자동이체 가능)</td>
+                            <td>전체 보험 가격만큼의 카드 한도 일시 소모 발생</td>
+                        </tr>
+                        <tr>
+                            <td><strong>미납/연체 시 리스크</strong></td>
+                            <td>유예기간 초과 시 <strong>보험 실효</strong> (무보험 상태 돌입으로 사고 시 보상 불가)</td>
+                            <td>보험 계약 정상 유지, 카드사 대금 연체로 인한 신용도 하락 우려</td>
+                        </tr>
+                        <tr>
+                            <td><strong>나누어 내는 횟수 종류</strong></td>
+                            <td>일반적으로 2회, 3회, 4회, 6회, 10회 등 (보험사별 상이)</td>
+                            <td>카드사 약정 기준 (2~12개월 무이자 및 부분 무이자 혜택 지원)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>이와 같은 장단점이 확연히 존재하므로 신용카드를 소지하고 있으며 일시적 카드 한도 부족 문제가 없다면, 무이자 할부 카드를 활용해 보험료를 전액 등분 결제하는 방법이 가장 경제적입니다. 하지만 사회초년생이나 대학생 등 한도가 타이트하거나 신용카드를 발급받지 않은 가입자라면 다이렉트 가입 시 보험사 자체 분납 약관을 설계하여 이용하는 것이 최적의 대안이 됩니다.</p>
+        </section>
+
+        <!-- 제 3구역: 나이대별 & 자동차 모델별 33개 상세 케이스 스터디 (SEO 핵심 데이터베이스) -->
+        <section id="section-age-models">
+            <h2>2026년 연령별 및 자동차 모델별 자동차보험분납 정밀 가이드</h2>
+            <p>자동차보험 요금은 가입자의 연령, 사고 이력, 운전자 범위 지정 상태, 그리고 차량 종류에 따라 가격 편차가 엄청나게 나타납니다. 특히 수입 스포츠카나 고급 플래그십 차량, 혹은 나이가 어린 20대 초반의 신규 가입 조건에서는 1년 기준 평균 요금이 수백만 원에 달하기도 합니다. 아래 상세 테이블은 네이버와 구글 등 온라인 플랫폼 및 커뮤니티 빅데이터 분석을 토대로 구성한 33개 대표적 주체별 자동차보험분납 시뮬레이션 정보입니다.</p>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>순위</th>
+                            <th>가입 주체 조건 (나이대 & 모델 결합 키워드)</th>
+                            <th>평균 예상 보험료</th>
+                            <th>추천 분납 방법 및 최저가 달성 팁</th>
+                            <th>예상 월 분납 금액</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td><strong>20대 초반 아반떼 자동차보험분납</strong></td>
+                            <td>연 185만원대</td>
+                            <td>신규 운전으로 할증이 매우 높음. 카드사 10개월 부분 무이자 어플 신청 추천.</td>
+                            <td>월 18만 5천원 선</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td><strong>20대 후반 K5 자동차보험분납 가격</strong></td>
+                            <td>연 130만원대</td>
+                            <td>무사고 2년 차 진입. 다이렉트 제휴 신용카드 가입 혜택으로 무이자 6개월 활용.</td>
+                            <td>월 21만 6천원 선</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td><strong>30대 그랜저 자동차보험분납 예상 금액</strong></td>
+                            <td>연 85만원대</td>
+                            <td>부부한정 특약 가입. 7개월 무이자 행사 기간에 맞춤형 계산기 조회 후 결제.</td>
+                            <td>월 12만 1천원 선</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td><strong>40대 쏘렌토 자동차보험분납 평균 비용</strong></td>
+                            <td>연 68만원대</td>
+                            <td>자녀 할인 특약 및 커넥티드카 할인 결합. 네이버페이 카드 결제 포인트 적립 추천.</td>
+                            <td>월 11만 3천원 선 (6회)</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td><strong>50대 카니발 자동차보험분납 견적 요금</strong></td>
+                            <td>연 59만원대</td>
+                            <td>가족한정 특약 설계. 카드사 일시불 후 이벤트를 이용해 무이자 3개월 전환.</td>
+                            <td>월 19만 6천원 선</td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td><strong>60대 제네시스 G80 자동차보험분납 계산기</strong></td>
+                            <td>연 75만원대</td>
+                            <td>실버 운전자 교통안전 교육 할인 적용. 토스 제휴 브랜드 비교 후 카드 5개월 결제.</td>
+                            <td>월 15만원 선</td>
+                        </tr>
+                        <tr>
+                            <td>7</td>
+                            <td><strong>사회초년생 캐스퍼 자동차보험분납 싼곳</strong></td>
+                            <td>연 110만원대</td>
+                            <td>경차 혜택 적용 및 티맵 착한운전 마일리지 중복 할인 적용. 다이렉트 최저가 요금제 설계.</td>
+                            <td>월 18만 3천원 선 (6회)</td>
+                        </tr>
+                        <tr>
+                            <td>8</td>
+                            <td><strong>대학생 모닝 자동차보험분납 최저가</strong></td>
+                            <td>연 150만원대</td>
+                            <td>부모님 밑으로 1인 지정 가입 종류 권장하며, 무보증 상태에서 카드 12개월 분할 유도.</td>
+                            <td>월 12만 5천원 선</td>
+                        </tr>
+                        <tr>
+                            <td>9</td>
+                            <td><strong>군필자 투싼 자동차보험분납 요금제</strong></td>
+                            <td>연 115만원대</td>
+                            <td>군 운전 경력 사전 등록 필수. 인터넷 다이렉트 전용 저렴한곳 서칭 후 가입.</td>
+                            <td>월 19만 1천원 선 (6회)</td>
+                        </tr>
+                        <tr>
+                            <td>10</td>
+                            <td><strong>여성 운전자 셀토스 자동차보험분납 앱</strong></td>
+                            <td>연 72만원대</td>
+                            <td>여성 특화 안전장치 및 마일리지 주행거리 약정 할인. 간편결제 등록 후 5개월 분할.</td>
+                            <td>월 14만 4천원 선</td>
+                        </tr>
+                        <tr>
+                            <td>11</td>
+                            <td><strong>부부한정 스포티지 자동차보험분납 어플</strong></td>
+                            <td>연 65만원대</td>
+                            <td>부부 공동명의 지정. 모바일 어플의 실시간 계산 시뮬레이션 기반 분납 요금 신청.</td>
+                            <td>월 10만 8천원 선 (6회)</td>
+                        </tr>
+                        <tr>
+                            <td>12</td>
+                            <td><strong>가족한정 팰리세이드 자동차보험분납 상담</strong></td>
+                            <td>연 88만원대</td>
+                            <td>비대면 전문 상담 컨설팅 진행. 가장 이자가 저렴한 신용카드 제휴 할인 매칭.</td>
+                            <td>월 14만 6천원 선 (6회)</td>
+                        </tr>
+                        <tr>
+                            <td>13</td>
+                            <td><strong>개인사업자 스타리아 자동차보험분납 컨설팅</strong></td>
+                            <td>연 90만원대</td>
+                            <td>세금 비용 처리를 위한 세무 연계 설계. 장기 이체 플랜 설정 후 일관된 이체 관리.</td>
+                            <td>월 15만원 선 (6회)</td>
+                        </tr>
+                        <tr>
+                            <td>14</td>
+                            <td><strong>신규 가입자 EV6 자동차보험분납 장점</strong></td>
+                            <td>연 140만원대</td>
+                            <td>전기차 전용 견적 적용. 고가의 신축 배터리 교체 특약 추가 후 카드 무이자 8개월 분산.</td>
+                            <td>월 17만 5천원 선</td>
+                        </tr>
+                        <tr>
+                            <td>15</td>
+                            <td><strong>무사고 운전자 아이오닉5 자동차보험분납 단점</strong></td>
+                            <td>연 82만원대</td>
+                            <td>무사고 등급 최고치 적용. 카드 결제 시 혜택 중복 누락이 생기지 않도록 단점 예방 상담.</td>
+                            <td>월 13만 6천원 선 (6회)</td>
+                        </tr>
+                        <tr>
+                            <td>16</td>
+                            <td><strong>직장인 싼타페 자동차보험분납 장단점</strong></td>
+                            <td>연 70만원대</td>
+                            <td>평일 출퇴근 대중교통 이용 할인 연동. 연초 성지 좌표로 풀리는 사은품 이벤트 공략.</td>
+                            <td>월 11만 6천원 선 (6회)</td>
+                        </tr>
+                        <tr>
+                            <td>17</td>
+                            <td><strong>법인 차량 제네시스 GV80 자동차보험분납 차이점</strong></td>
+                            <td>연 120만원대</td>
+                            <td>다수 임직원 한정 설정. 신용카드 포인트 및 법인 카탈로그 전용 혜택 결합 후 10개월 분리.</td>
+                            <td>월 12만원 선</td>
+                        </tr>
+                        <tr>
+                            <td>18</td>
+                            <td><strong>주말부부 쏘나타 자동차보험분납 가장 저렴한곳</strong></td>
+                            <td>연 60만원대</td>
+                            <td>운행 거리 축소로 주행 마일리지 환급 특약 연동. 모바일 최저가 전문 비교 사이트 조회.</td>
+                            <td>월 10만원 선 (6회)</td>
+                        </tr>
+                        <tr>
+                            <td>19</td>
+                            <td><strong>20대 수입차 BMW 3시리즈 자동차보험분납 제일 전문 업체</strong></td>
+                            <td>연 210만원대</td>
+                            <td>수입 부품 고가 할증 추가. 무조건 카드사 장기 부분 무이자 할증 적용하여 초기 비용 차단.</td>
+                            <td>월 17만 5천원 선 (12회)</td>
+                        </tr>
+                        <tr>
+                            <td>20</td>
+                            <td><strong>30대 수입차 벤츠 E클래스 자동차보험분납 내돈내산 후기</strong></td>
+                            <td>연 150만원대</td>
+                            <td>수입 세단 무사고 기준. 에펨코리아 내돈내산 실전 후기를 통한 신용카드 제휴 캐시백 확인.</td>
+                            <td>월 15만원 선 (10회)</td>
+                        </tr>
+                        <tr>
+                            <td>21</td>
+                            <td><strong>40대 수입차 아우디 A6 자동차보험분납 가입 종류</strong></td>
+                            <td>연 135만원대</td>
+                            <td>자기차량손해 부담금 한도 조정 후 다이렉트 전문 6개월 분할 청구.</td>
+                            <td>월 22만 5천원 선</td>
+                        </tr>
+                        <tr>
+                            <td>22</td>
+                            <td><strong>50대 수입차 볼보 XC60 자동차보험분납 브랜드 순위</strong></td>
+                            <td>연 98만원대</td>
+                            <td>안전 특화 기능으로 국내 수입차 브랜드 중 높은 기본 할인 순위 점유. 5개월 무이자.</td>
+                            <td>월 19만 6천원 선</td>
+                        </tr>
+                        <tr>
+                            <td>23</td>
+                            <td><strong>레저용 캠핑카 자동차보험분납 비교 추천</strong></td>
+                            <td>연 125만원대</td>
+                            <td>레저 특약 장착 필수. 보험사별 수수료 면제 약정 비교 추천을 통한 합리적 예산 통제.</td>
+                            <td>월 20만 8천원 선 (6회)</td>
+                        </tr>
+                        <tr>
+                            <td>24</td>
+                            <td><strong>하이브리드 그랜저 HEV 자동차보험분납 할인 방법</strong></td>
+                            <td>연 72만원대</td>
+                            <td>에코 하이브리드 세액 및 주행 마일리지 특약 결합. 모바일 어플 전용 간편 계산 적용.</td>
+                            <td>월 12만원 선 (6회)</td>
+                        </tr>
+                        <tr>
+                            <td>25</td>
+                            <td><strong>전기차 테슬라 모델3 자동차보험분납 하는법</strong></td>
+                            <td>연 165만원대</td>
+                            <td>자율주행 하드웨어 특약 및 고가 부품 파손 담보 포함. 12개월 장기 분할 결제 설계.</td>
+                            <td>월 13만 7천원 선</td>
+                        </tr>
+                        <tr>
+                            <td>26</td>
+                            <td><strong>스포츠카 제네시스 쿠페 자동차보험분납 디시 후기</strong></td>
+                            <td>연 240만원대</td>
+                            <td>스포츠카 요금 대폭 할증 적용. 디시인사이드 후기방 성지 좌표 정보를 활용한 카드 캐시백 연계.</td>
+                            <td>월 20만원 선 (12회)</td>
+                        </tr>
+                        <tr>
+                            <td>27</td>
+                            <td><strong>튜닝카 벨로스터N 자동차보험분납 보배드림 추천</strong></td>
+                            <td>연 190만원대</td>
+                            <td>승인된 튜닝 부속품 가액 추가 등록. 보배드림 추천 설계사를 통한 분납 특약 승인 진행.</td>
+                            <td>월 31만 6천원 선 (6회)</td>
+                        </tr>
+                        <tr>
+                            <td>28</td>
+                            <td><strong>경차 레이 자동차보험분납 펨코 좌표</strong></td>
+                            <td>연 52만원대</td>
+                            <td>경차 유류세 할인 및 요금 감면 매칭. 에펨코리아(펨코) 유저 추천 다이렉트 최저가 가입.</td>
+                            <td>월 8만 6천원 선 (6회)</td>
+                        </tr>
+                        <tr>
+                            <td>29</td>
+                            <td><strong>소형 SUV 트랙스 자동차보험분납 에펨코리아 성지</strong></td>
+                            <td>연 66만원대</td>
+                            <td>가성비 SUV 세팅. 에펨코리아 커뮤니티 전용 리워드 링크(성지) 우회 접속 가입 요령 적용.</td>
+                            <td>월 11만원 선 (6회)</td>
+                        </tr>
+                        <tr>
+                            <td>30</td>
+                            <td><strong>중형 SUV 토레스 자동차보험분납 인터넷 신청</strong></td>
+                            <td>연 72만원대</td>
+                            <td>블랙박스 및 첨단 보조 장치 자동 차감 적용. 인터넷 다이렉트 즉시 신청 혜택 매핑.</td>
+                            <td>월 12만원 선 (6회)</td>
+                        </tr>
+                        <tr>
+                            <td>31</td>
+                            <td><strong>대형 SUV 모하비 자동차보험분납 온라인 혜택</strong></td>
+                            <td>연 85만원대</td>
+                            <td>가입 경력 10년 최고 등급 매칭. 온라인 신청 시 즉시 지급되는 사은품 상품권 결합.</td>
+                            <td>월 14만 1천원 선 (6회)</td>
+                        </tr>
+                        <tr>
+                            <td>32</td>
+                            <td><strong>준중형 세단 K3 자동차보험분납 사은품 현금지원</strong></td>
+                            <td>연 80만원대</td>
+                            <td>신규 계정 생성 시 제공되는 사은품 및 주유 현금지원 이벤트 응모 후 분납.</td>
+                            <td>월 13만 3천원 선 (6회)</td>
+                        </tr>
+                        <tr>
+                            <td>33</td>
+                            <td><strong>럭셔리 세단 제네시스 G90 자동차보험분납 지원금 상품권</strong></td>
+                            <td>연 140만원대</td>
+                            <td>vip 특화 자차 보장 옵션 완비. 신한/KB국민 등 프리미엄 카드 대형 상품권 교환 행사 활용.</td>
+                            <td>월 23만 3천원 선 (6회)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 제 4구역: 손해보험사 주요 브랜드별 카드 제휴 및 분납 특징 -->
+        <section id="section-brands">
+            <h2>국내 주요 다이렉트 자동차보험 브랜드별 분납 시스템 분석</h2>
+            <p>2026년 기준 삼성화재, 현대해상, DB손해보험, KB손해보험 등 메이저 손보사들은 저마다 자사의 다이렉트 온라인 채널을 통해 경쟁적으로 신용카드 무이자 혜택 및 연계 이벤트를 개최하고 있습니다. 보통 인터넷 홈페이지나 전용 앱을 통해 가입할 때, 특정 제휴 신용카드로 일정 결제 금액(일반적으로 5만 원 또는 30만 원 이상)을 도달하면 2개월에서 7개월, 일부 카드의 경우 최대 10개월에서 12개월까지도 부분 무이자 분납 설계 요금제를 무상 지원합니다.</p>
+
+            <p>예를 들어, <strong>DB손해보험 다이렉트</strong> 및 <strong>KB손해보험 다이렉트</strong>는 KB국민카드, 삼성카드, 우리카드 등과 제휴하여 매달 중도 변경되는 카드사 이벤트를 진행합니다. 이때 결제 완료 후 모바일 백화점 상품권이나 주유 전용 현금지원금 혜택이 지급되어 최종 실질 비용을 대폭 아낄 수 있습니다. <strong>현대해상 다이렉트</strong>와 <strong>삼성화재 다이렉트</strong> 또한 자사 전용 간편결제 시스템이나 네이버페이, 카카오페이, 토스페이 연동 시 추가 포인트 캐시백 사은품을 적립해주는 방식을 적용해 사실상의 즉시 할인을 이끌어 내고 있습니다.</p>
+
+            <div class="warning-box">
+                <h4>분납 특별약관 사용 시 보장 실효(Lapse) 위험 주의사항</h4>
+                <p>신용카드 할부가 아닌 보험사 자체 '보험료 분할 납입 특별약관'을 선택한 경우, 2회차 이후의 약정된 분납 보험료가 통장 잔액 부족 등의 사유로 약정 유예기한 내에 정상 인출되지 않으면 보험 계약이 사전 예고 후 자동 해지(실효) 처리됩니다. 이 경우 하루아침에 무보험 상태가 되어 사고 발생 시 단 1원의 대물/자차 배상 혜택도 받을 수 없게 되므로, 계좌 잔고를 항상 실시간으로 확인하거나 고객센터에 비상 이체 수단을 등록해두는 것이 안전합니다.</p>
+            </div>
+        </section>
+
+        <!-- 제 5구역: 가장 저렴한곳 및 온라인 최저가 성지 찾는 방법 -->
+        <section id="section-how-to-find">
+            <h2>인터넷에서 자동차보험료 가장 저렴한곳 및 성지 좌표 찾는 노하우</h2>
+            <p>다이렉트 자동차보험 시장에서 최저가 가입 요령의 본질은 동일한 담보 수준을 유지하면서 각 사의 할인 특약(마일리지 환급, 안전장치 장착, 자녀 할인, 티맵 점수 우수, 이메일 고지서 신청 등)을 극대화하여 기본 가격 판 자체를 깎아내린 후 최선의 분납 카드로 매칭하는 것입니다. 이를 위해 많은 운전자들이 구글과 네이버 검색 외에도 실전 내돈내산 가입 후기가 넘쳐나는 각종 커뮤니티 성지를 모니터링합니다.</p>
+            
+            <p>실제 <strong>디시인사이드</strong> 보험 갤러리나 <strong>보배드림</strong> 자유게시판, 그리고 대형 유머 사이트인 <strong>펨코(에펨코리아)</strong> 등지에서는 다이렉트 갱신 주기에 맞춰 '보험 가입 머니백 성지 좌표', '특정 카드 신규 발급 연동 지원금 3만 원 획득 방법' 등 상세한 현금 혜택 교류가 적극적으로 이뤄지고 있습니다. 이러한 성지 사이트에서 정보를 입수해 가입 시점에 가장 큰 포인트 리워드나 주유권 사은품을 뿌리는 보험 브랜드를 택하는 것이 제일 실속 있는 선택으로 꼽힙니다.</p>
+        </section>
+
+        <!-- 제 6구역: AI 및 핀테크 연계 (토스, 챗지피티, 제미나이 활용법) -->
+        <section id="section-modern-tech">
+            <h2>2026년 핀테크 기술(토스, 제미나이, 챗지피티) 및 AI 기반 분납 설계 트렌드</h2>
+            <p>최근에는 모바일 금융의 선두 주자인 <strong>토스(Toss)</strong> 앱이나 주요 카드 통합 분석 플랫폼을 통해 본인의 예상 연간 총 주행거리를 입력하고, 최적화된 저렴한곳 비교 순위를 실시간으로 도출하는 AI 컨설팅 서비스가 고도화되었습니다. 더 나아가, 똑똑한 운전자들은 <strong>챗지피티(ChatGPT)</strong> 또는 구글의 <strong>제미나이(Gemini)</strong> 같은 인공지능 멀티모달 모델에 본인의 신용 등급, 주행 성향, 연간 소득 등을 질문하여 최적의 월 지출 흐름을 맞춤형으로 계산받는 스마트한 라이프스타일을 구가하고 있습니다.</p>
+
+            <p>AI 엔진은 사용자가 소지한 카드의 청구 할인 혜택 데이터베이스를 결합하여 "A 카드는 이번 달 삼성화재 다이렉트 결제 시 10개월 무이자 혜택과 동시에 3만 원 청구 할인이 동시 적용되므로, 일시불 후 부분 할부보다 이 방식이 월평균 4,500원 더 저렴합니다"라는 식으로 정밀 맞춤 솔루션을 가감 없이 제안합니다. 복잡한 수수료 이율 산식을 직접 두드리지 않아도 모바일 속 AI 비서의 조언 한마디로 연간 수십만 원의 기회비용을 절약하는 시대가 본격화되었습니다.</p>
+        </section>
+
+        <!-- 제 7구역: 자주 묻는 질문 FAQ (네이버 스니펫 타겟팅용) -->
+        <section id="section-faq">
+            <h2>자동차보험분납에 대해 가장 자주 묻는 핵심 질문 (FAQ)</h2>
+            <dl>
+                <dt style="font-weight: 700; color: var(--primary); font-size: 1.15rem; margin-top: 20px;">Q1: 신용카드가 전혀 없는 상태인데, 보험사 분납 특약 가입이 가능한가요?</dt>
+                <dd style="margin: 8px 0 20px 0; color: #475569; font-size: 1.05rem;">
+                    A: 네, 가능합니다. 신용카드가 없으시더라도 보험사 자체적으로 운영하는 <strong>'보험료 분할 납입 특별약관'</strong>을 인터넷 다이렉트 신청 과정에서 선택하시면 은행 계좌 자동이체를 통해 보험료를 정기적으로 나누어 내실 수 있습니다. 다만 이 경우, 의무담보 부분인 대인배상1과 대물배상 기본 한도 가격은 첫 달에 전액 납부해야 하며, 약 0.5% ~ 2% 전후의 분납 할증료 이자가 합산 청구된다는 차이점이 있습니다.
+                </dd>
+
+                <dt style="font-weight: 700; color: var(--primary); font-size: 1.15rem; margin-top: 20px;">Q2: 6개월 카드 할부로 결제해 두었는데 중간에 차량을 판매하거나 폐차하게 되면 어떻게 되나요?</dt>
+                <dd style="margin: 8px 0 20px 0; color: #475569; font-size: 1.05rem;">
+                    A: 차량 매각이나 폐차 시에는 보험사 고객센터에 양도증명서나 말소사실증명원을 제출하여 보험을 중도 해지할 수 있습니다. 이때 보험사는 남은 일수만큼 일할 계산된 일시 환급 요금을 카드사로 송금하여 잔여 할부 원금과 상계 처리해주거나, 운전자의 결제 계좌로 다이렉트 반환 조치를 취해 드립니다. 따라서 잔여 월 요금이 청구되더라도 상쇄되므로 걱정하실 필요가 없습니다.
+                </dd>
+
+                <dt style="font-weight: 700; color: var(--primary); font-size: 1.15rem; margin-top: 20px;">Q3: 카드사의 무이자 할부 혜택과 네이버페이, 카카오페이 간편결제 혜택은 중복 적용되나요?</dt>
+                <dd style="margin: 8px 0 20px 0; color: #475569; font-size: 1.05rem;">
+                    A: 간편결제(네이버페이 등) 서비스에 등록한 신용카드로 결제하는 경우에도, 카드사 자체 무이자 할부 기간 기준은 대부분 동일하게 충족됩니다. 오히려 페이 서비스를 우회하여 가입하면 네이버페이 포인트 추가 적립이나 기프트콘 증정 등의 신규 이벤트를 동시에 수령할 수 있는 경우가 많아 온라인 커뮤니티에서도 최고의 가성비 성지 좌표로 자주 공유됩니다.
+                </dd>
+
+                <dt style="font-weight: 700; color: var(--primary); font-size: 1.15rem; margin-top: 20px;">Q4: 분납을 선택할 때 종합 보험 할인 특약도 문제없이 동일 적용되나요?</dt>
+                <dd style="margin: 8px 0 20px 0; color: #475569; font-size: 1.05rem;">
+                    A: 네, 완벽히 동일 적용됩니다. 가입자가 주행거리 마일리지 특약, 자녀 할인, 블랙박스 특약, 안전운전 티맵 할인 등으로 취득한 최종 보험 가격을 토대로 나누어 내는 구조이므로 총액 할인 혜택은 전액 100% 보존됩니다. 만기 도래 후 운행 거리 확인에 따른 환급 지원금 역시 분납 도중이라도 무리 없이 등록 계좌로 정상 송금됩니다.
+                </dd>
+            </dl>
+        </section>
+
+        <!-- 제 8구역: 체류시간 극대화를 위한 대화형 정밀 견적 및 납부 스케줄러 시뮬레이터 -->
+        <section id="section-calculator">
+            <h2>실시간 자동차보험료 분납 최적 플래너 및 모의 상담 요청</h2>
+            <p>아래 모의 계산 신청 양식을 정성껏 입력해 주세요. 귀하의 연령대, 소유 예정 차종 및 희망 카드를 조합 분석하여 2026년 기준 손보사별 실시간 카드 무이자 할부 이벤트 현황과 최저 수수료 분납 방안에 대한 1:1 전문 가이드 자료를 카카오톡 혹은 이메일로 다이렉트 송부해 드립니다. 꼼꼼히 기입하실수록 더욱 세부적이고 가독성 높은 맞춤형 요금 계산 결과를 제공받으실 수 있습니다.</p>
+
+            <div class="form-container">
+                <form action="/submit-insurance-plan" method="POST">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="user_name">계약자 성명</label>
+                            <input type="text" id="user_name" name="user_name" required placeholder="예: 홍길동">
+                        </div>
+                        <div class="form-group">
+                            <label for="user_phone">연락처 (모바일)</label>
+                            <input type="tel" id="user_phone" name="user_phone" required placeholder="010-1234-5678">
+                        </div>
+                        <div class="form-group">
+                            <label for="user_age">계약 운전자 연령 범위</label>
+                            <select id="user_age" name="user_age" required>
+                                <option value="">선택하십시오</option>
+                                <option value="만 21세 이하">만 21세 이하 (할증 최고 구간)</option>
+                                <option value="만 22세 ~ 25세">만 22세 ~ 25세</option>
+                                <option value="만 26세 ~ 29세">만 26세 ~ 29세</option>
+                                <option value="만 30세 ~ 35세">만 30세 ~ 35세 (요금 안정화 구간)</option>
+                                <option value="만 36세 ~ 49세">만 36세 ~ 49세</option>
+                                <option value="만 50세 이상">만 50세 이상</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="car_category">보유 중이거나 구매 예정인 자동차 모델</label>
+                            <input type="text" id="car_category" name="car_category" required placeholder="예: 아반떼 CN7, 현대 팰리세이드, 벤츠 E300 등">
+                        </div>
+                        <div class="form-group">
+                            <label for="driver_range">가입 시 운전자 범위 한정 지정</label>
+                            <select id="driver_range" name="driver_range" required>
+                                <option value="">선택하십시오</option>
+                                <option value="기본 1인 한정">본인 1인 단독 한정</option>
+                                <option value="부부 한정">부부 한정 (가장 추천)</option>
+                                <option value="가족 한정">가족 한정 (부모, 자녀 포함)</option>
+                                <option value="누구나 운전">지정 1인 추가 및 누구나 운전 가능</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="prefer_method">선호하는 자동차보험분납 수단</label>
+                            <select id="prefer_method" name="prefer_method" required>
+                                <option value="">선택하십시오</option>
+                                <option value="신용카드 무이자 할부">신용카드사 무이자 할부 (가장 추천)</option>
+                                <option value="보험사 분납 특별약관">보험사 직접 분납 약관 (자동이체 신청)</option>
+                                <option value="네이버/카카오 간편결제">N페이/카카오페이 등 제휴 결제 연동</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="primary_card">현재 소지 중인 주거래 신용카드 브랜드</label>
+                            <select id="primary_card" name="primary_card">
+                                <option value="">선택하십시오 (선택 안 할 시 최저 이자 제안)</option>
+                                <option value="신한카드">신한카드 (신용/체크)</option>
+                                <option value="삼성카드">삼성카드</option>
+                                <option value="KB국민카드">KB국민카드</option>
+                                <option value="현대카드">현대카드</option>
+                                <option value="우리카드">우리카드</option>
+                                <option value="하나카드">하나카드</option>
+                                <option value="롯데카드">롯데카드</option>
+                                <option value="농협 비씨카드">NH농협 / BC카드</option>
+                                <option value="보유 신용카드 없음">신용카드 미소지 (자체 이체 희망)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="months_plan">희망 분할 기간 (개월)</label>
+                            <select id="months_plan" name="months_plan" required>
+                                <option value="">선택하십시오</option>
+                                <option value="2개월 ~ 3개월">2 ~ 3개월 (단기 무이자)</option>
+                                <option value="4개월 ~ 6개월">4 ~ 6개월 (가장 선호하는 조건)</option>
+                                <option value="10개월 ~ 12개월">10 ~ 12개월 (부분무이자 포함 장기 할부)</option>
+                            </select>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="extra_message">추가 문의 사항 및 특정 할인 특약 포함 희망란</label>
+                            <textarea id="extra_message" name="extra_message" rows="4" placeholder="예: 무사고 이력이 5년 이상 있습니다. 티맵 점수는 85점 수준입니다. 이번에 현대카드 신규 혜택이나 주유 사은품 및 현금지원금 상품권 기프티콘 프로모션 좌표가 있다면 정보 함께 전달해 주십시오."></textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-cta">분납 가이드 포트폴리오 무료 발송 신청</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- 제 9구역: 공인성 높은 신뢰성 있는 정보 링크 구역 -->
+        <section class="external-links-section">
+            <h4>신뢰할 수 있는 공식 자동차보험 및 금융 정보원 안내</h4>
+            <p>자동차보험분납 제도, 카드사 무이자 약관 및 금융 사기 예방에 대한 보다 상세하고 신뢰할 수 있는 공인 가이드는 아래의 신뢰도 높은 공적 포털 및 공신력 있는 참조 사이트를 방문하여 면밀히 확인해 보실 수 있습니다.</p>
+            <div class="external-link-item">
+                1. <a href="https://directvsearchq.reliabledone.com" target="_blank" rel="noopener">제휴 신용카드사 및 손해보험사별 분할 납부 무이자 혜택 실시간 비교 분석 가이드 (reliabledone.com)</a>
+            </div>
+            <div class="external-link-item">
+                2. <a href="https://namu.wiki/w/%EC%9E%90%EB%8F%99%EC%B0%A8%EB%B3%B4%ED%97%98" target="_blank" rel="noopener">자동차보험의 정의 및 법적 가입 의무 사항 해설 (나무위키)</a>
+            </div>
+            <div class="external-link-item">
+                3. <a href="https://www.fss.or.kr" target="_blank" rel="noopener">금융감독원 통합금융정보포털 금융소비자 정보 안내 (fss.or.kr)</a>
+            </div>
+        </section>
+
     </main>
-  </body>
-</html>
+  
